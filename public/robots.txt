@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: https://focuslock-site.pinkunnayak1009.workers.dev/sitemap.xml
+Sitemap: https://focuslock-site.focus-lock.workers.dev/sitemap.xml

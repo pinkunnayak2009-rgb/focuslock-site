@@ -9,7 +9,7 @@ binding = "ASSETS"
 not_found_handling = "404-page"
 
 [vars]
-SITE_ORIGIN = "https://focuslock-site.pinkunnayak1009.workers.dev"
+SITE_ORIGIN = "https://focuslock-site.focus-lock.workers.dev"
 TURNSTILE_SITE_KEY = "0x4AAAAAAHA_M34S-uj4kQi9"
 
 [triggers]
