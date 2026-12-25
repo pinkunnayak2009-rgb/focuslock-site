@@ -39,8 +39,8 @@ $badging = & $aapt2 dump badging $ApkPath
 $pkgLine = ($badging | Select-String "^package:" | Select-Object -First 1).ToString()
 $versionName = ([regex]::Match($pkgLine, "versionName='([^']+)'")).Groups[1].Value
 $versionCode = [int]([regex]::Match($pkgLine, "versionCode='([^']+)'")).Groups[1].Value
-$minSdkLine = ($badging | Select-String "^sdkVersion:" | Select-Object -First 1).ToString()
-$minSdk = ([regex]::Match($minSdkLine, "sdkVersion:'([^']+)'")).Groups[1].Value
+$minSdkLine = ($badging | Select-String "^(?:minSdkVersion|sdkVersion):" | Select-Object -First 1).ToString()
+$minSdk = ([regex]::Match($minSdkLine, "(?:minSdkVersion|sdkVersion):'([^']+)'")).Groups[1].Value
 
 # 2. Compute SHA-256 and size
 $sha256 = (Get-FileHash -Path $ApkPath -Algorithm SHA256).Hash.ToLowerInvariant()
