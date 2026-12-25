@@ -1,0 +1,21 @@
+{
+  "available": false,
+  "comingSoon": true,
+  "appName": "FocusLock",
+  "version": "1.0.0",
+  "versionCode": 9,
+  "minAndroid": "Android 8.0 (API 26)",
+  "sizeBytes": 0,
+  "sizeLabel": "Pending release keystore",
+  "date": "2026-12-25",
+  "sha256": "",
+  "certFingerprint": "",
+  "changelog": [
+    "Universal Dark Instrument color system, High Contrast / Color-Blind Safe mode, and 7 curated palettes.",
+    "Interactive 7-day Focus Activity spline/bar chart with full-area touch scrubbing and 7-day average line.",
+    "Multi-window, split-screen, and Picture-in-Picture blocking hardening plus monotonic clock guard.",
+    "14 offline synthesized ambient sounds with multi-layer Sound Mixer and sleep timer."
+  ],
+  "url": "",
+  "githubRepo": "pinkunnayak2009-rgb/focuslock-site"
+}

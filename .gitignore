@@ -1,0 +1,14 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+dist/
+*.log
+*.pem
+*.key
+*.jks
+*.keystore
+keystore.properties
+mapping.txt
+screenshots-live/

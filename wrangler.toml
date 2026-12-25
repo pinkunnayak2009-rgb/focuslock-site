@@ -1,0 +1,22 @@
+name = "focuslock-site"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+
+[vars]
+SITE_ORIGIN = "https://focuslock-site.pinkunnayak1009.workers.dev"
+TURNSTILE_SITE_KEY = "0x4AAAAAAHA_M34S-uj4kQi9"
+
+[triggers]
+crons = ["0 3 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "focuslock-site-db"
+database_id = "efe1a936-0a87-4e9d-8339-a54f4ce34eb1"
+migrations_dir = "migrations"

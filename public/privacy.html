@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — FocusLock</title>
+  <meta name="description" content="Plain-language privacy policy for FocusLock Android app and this website.">
+  <link rel="canonical" href="https://focuslock-site.pinkunnayak1009.workers.dev/privacy">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><img src="/assets/favicon.png" alt="FocusLock icon" width="28" height="28"><span>FocusLock</span></a>
+      <a class="btn btn-secondary btn-sm" href="/">Back to home</a>
+    </div>
+  </header>
+
+  <main class="container prose-page">
+    <span class="badge mono">Draft: owner to review</span>
+    <h1 class="mt-12">Privacy Policy</h1>
+    <p class="muted">Last updated: 2026-12-25. This draft is written in plain language and should be reviewed by the owner (not legal advice).</p>
+
+    <h2>1. The FocusLock Android App</h2>
+    <p>FocusLock declares <strong>no INTERNET permission</strong> in its Android manifest, includes no analytics or advertising SDKs, and disables Android cloud backup (<span class="mono">allowBackup="false"</span>). Your app groups, schedules, focus history, and salted PIN hashes never leave your device unless you manually export a backup or diagnostics file.</p>
+
+    <h2>2. This Website</h2>
+    <ul class="clean-list">
+      <li><strong>Comments:</strong> Optional nickname (max 24 chars) and plain-text comment (max 500 chars). Approved comments are public. Rejected or spam comments are deleted after <strong>30 days</strong>.</li>
+      <li><strong>Private Bug Reports:</strong> Title, reproduction steps, severity, app/device versions, optional consented email, and optional sanitized diagnostics JSON (device model, Android version, error types/times—no app names). Only the owner can view reports. Closed reports are deleted after <strong>90 days</strong>.</li>
+      <li><strong>Rate Limiting (Hashed IP):</strong> To prevent spam, we store a salted SHA-256 hash of your IP address using a salt that rotates daily. Rate-limit records are automatically deleted after <strong>7 days</strong>.</li>
+      <li><strong>Bot Protection:</strong> Forms use <strong>Cloudflare Turnstile</strong> to distinguish people from automated bots.</li>
+    </ul>
+
+    <h2>3. Deletion Requests</h2>
+    <p>To request deletion of an approved comment or a private bug report, submit a request via the <a href="/#report-bug">Bug Report / Contact form</a> with your comment nickname/date or report reference ID.</p>
+  </main>
+</body>
+</html>

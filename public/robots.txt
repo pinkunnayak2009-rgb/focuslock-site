@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: https://focuslock-site.pinkunnayak1009.workers.dev/sitemap.xml

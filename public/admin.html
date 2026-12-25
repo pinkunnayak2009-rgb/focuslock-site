@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Moderation Admin — FocusLock</title>
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><img src="/assets/favicon.png" alt="FocusLock icon" width="28" height="28"><span>FocusLock Admin</span></a>
+      <button id="admin-logout" class="btn btn-secondary btn-sm" type="button" hidden>Log out</button>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <section id="login-panel" class="glass-panel card-pad login-box">
+      <h1>Owner moderation</h1>
+      <p class="muted">Protected by a secret admin token, constant-time check, rate limiting, and signed HttpOnly session cookie.</p>
+      <form id="admin-login-form" class="form-stack">
+        <div class="field">
+          <label for="admin-token">Admin token</label>
+          <input id="admin-token" type="password" required autocomplete="current-password">
+        </div>
+        <button class="btn btn-primary" type="submit">Sign in</button>
+        <p id="login-status" class="status-msg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="admin-dashboard" hidden class="no-border-top">
+      <div class="hero-actions justify-between mb-20">
+        <h1>Moderation queue</h1>
+        <div class="hero-actions">
+          <button id="admin-refresh" class="btn btn-secondary btn-sm" type="button">Refresh</button>
+          <button id="admin-export" class="btn btn-secondary btn-sm" type="button">Export JSON</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h2>Comments</h2>
+          <div id="admin-comments"></div>
+        </div>
+        <div>
+          <h2>Private bug reports</h2>
+          <div id="admin-reports"></div>
+        </div>
+      </div>
+
+      <div class="mt-32">
+        <h2>Manage known issues</h2>
+        <form id="known-issue-form" class="solid-panel card-pad form-stack mb-16">
+          <div class="grid-2">
+            <div class="field"><label for="ki-title">Issue title</label><input id="ki-title" type="text" maxlength="120" required></div>
+            <div class="field"><label for="ki-status">Status</label>
+              <select id="ki-status">
+                <option value="investigating">Investigating</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="fixed">Fixed</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="ki-affected">Affected versions</label><input id="ki-affected" type="text" maxlength="64" required></div>
+            <div class="field"><label for="ki-fixed">Fixed in (optional)</label><input id="ki-fixed" type="text" maxlength="64"></div>
+          </div>
+          <button class="btn btn-primary btn-sm" type="submit">Add known issue</button>
+        </form>
+        <div id="admin-issues"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/admin.js" defer></script>
+</body>
+</html>

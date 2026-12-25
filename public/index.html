@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FocusLock — Offline Android App Blocker &amp; Focus Timer</title>
+  <meta name="description" content="FocusLock is an offline-first Android app blocker, Pomodoro timer, and local usage tracker. No account, no ads, and no internet permission.">
+  <link rel="canonical" href="https://focuslock-site.pinkunnayak1009.workers.dev/">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FocusLock — Offline Android App Blocker &amp; Focus Timer">
+  <meta property="og:description" content="Block distracting apps during focus sessions, schedules, or daily limits. 100% offline with zero internet permission.">
+  <meta property="og:image" content="https://focuslock-site.pinkunnayak1009.workers.dev/assets/og-card.png">
+  <meta property="og:url" content="https://focuslock-site.pinkunnayak1009.workers.dev/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FocusLock — Offline Android App Blocker">
+  <meta name="twitter:description" content="Offline app blocker, timer, and local stats for Android 8.0+.">
+  <meta name="twitter:image" content="https://focuslock-site.pinkunnayak1009.workers.dev/assets/og-card.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "FocusLock",
+    "operatingSystem": "Android 8.0+",
+    "applicationCategory": "ProductivityApplication",
+    "softwareVersion": "1.0.0",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "url": "https://focuslock-site.pinkunnayak1009.workers.dev/"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/favicon.png" alt="FocusLock dial icon" width="28" height="28">
+        <span>FocusLock</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#download">Download</a>
+        <a href="#limitations">Limits</a>
+        <a href="#comments">Comments</a>
+        <a href="#report-bug">Report bug</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#download">Download</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <svg class="hero-ring-svg" viewBox="0 0 260 260" fill="none">
+          <circle cx="130" cy="130" r="108" stroke="var(--ring-tick)" stroke-width="2" stroke-dasharray="2 16.85"></circle>
+          <circle cx="130" cy="130" r="90" stroke="var(--ring-track)" stroke-width="5"></circle>
+          <path class="hero-arc" d="M 130 40 A 90 90 0 0 1 219 144" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"></path>
+          <circle cx="219" cy="144" r="5.5" fill="var(--accent)"></circle>
+        </svg>
+      </div>
+
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow mono">Android 8.0+ · Offline by design</span>
+          <h1>Quiet focus, enforced locally on your phone.</h1>
+          <p class="lead">
+            FocusLock blocks selected apps during timed sessions, schedules, or daily limits. It declares no internet permission, runs no ads, and keeps all usage data on your device.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#download">Download for Android</a>
+            <a class="btn btn-secondary" href="#how-it-works">How it works</a>
+          </div>
+        </div>
+
+        <aside class="glass-panel hero-card" aria-label="At a glance">
+          <ul class="stat-list">
+            <li><span class="stat-label">Network permission</span><span class="mono">None</span></li>
+            <li><span class="stat-label">Account or cloud sync</span><span class="mono">None</span></li>
+            <li><span class="stat-label">Minimum Android</span><span class="mono">8.0 (API 26)</span></li>
+            <li><span class="stat-label">Languages</span><span class="mono">en / hi / or</span></li>
+            <li><span class="stat-label">Release status</span><span class="mono" id="hero-release-status">Checking…</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <h2>How it works</h2>
+          <p class="section-sub">Three steps from install to a distraction-free session.</p>
+        </div>
+        <div class="grid-3">
+          <article class="glass-panel card-pad">
+            <span class="step-num mono">01</span>
+            <h3>Grant local permissions</h3>
+            <p class="muted">Allow Usage Access so FocusLock can see which app is on screen, and Display over other apps so the block screen can appear.</p>
+          </article>
+          <article class="glass-panel card-pad">
+            <span class="step-num mono">02</span>
+            <h3>Group apps &amp; set rules</h3>
+            <p class="muted">Pick apps for timed sessions, Pomodoro cycles, recurring schedules, daily usage caps, or whitelist mode.</p>
+          </article>
+          <article class="glass-panel card-pad">
+            <span class="step-num mono">03</span>
+            <h3>Stay on track</h3>
+            <p class="muted">Opening a blocked app shows a calm block screen instead. Optional Strict Mode adds PIN, biometric, or typing friction before stopping.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Features</h2>
+          <p class="section-sub">Every feature listed here is built and active in the app today.</p>
+        </div>
+        <div class="grid-3">
+          <article class="solid-panel card-pad">
+            <h3>Focus modes &amp; dial</h3>
+            <p class="muted">Timed, Pomodoro (work/short/long break), and Open-Ended sessions with a 5-minute haptic dial and monotonic clock-tamper guard.</p>
+          </article>
+          <article class="solid-panel card-pad">
+            <h3>Multi-window &amp; PiP cover</h3>
+            <p class="muted">Tracks visible activity sets across split-screen, freeform, and Picture-in-Picture, plus an opt-in strict window detection mode.</p>
+          </article>
+          <article class="solid-panel card-pad">
+            <h3>Schedules &amp; daily limits</h3>
+            <p class="muted">Time-window schedules, daily app limits with a 5-second Mindful Pause before hitting 100%, and safe emergency/dialer exclusions.</p>
+          </article>
+          <article class="solid-panel card-pad">
+            <h3>Strict Mode &amp; locks</h3>
+            <p class="muted">Salted SHA-256 PIN, biometric lock, friction typing challenges, and optional Device Admin uninstall friction.</p>
+          </article>
+          <article class="solid-panel card-pad">
+            <h3>14 offline ambient sounds</h3>
+            <p class="muted">Locally synthesized seamless loops with a multi-layer Sound Mixer, sleep timer, and custom local audio import.</p>
+          </article>
+          <article class="solid-panel card-pad">
+            <h3>Local stats &amp; widgets</h3>
+            <p class="muted">90-day on-device history, interactive 7-day activity scrubbing, CSV export, local JSON backup, 3 home widgets, and Quick Settings tile.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <h2>Screenshots</h2>
+          <p class="section-sub">Current Dark Instrument screens captured on the Pixel 10 Pro XL emulator (real phone captures pending).</p>
+        </div>
+        <div class="shots-grid">
+          <figure class="glass-panel shot-frame">
+            <img src="/assets/screenshots/home.png" alt="FocusLock Home screen showing today's focus ring, quick start durations, and floating tab bar" width="260" height="579" loading="lazy">
+            <figcaption class="shot-caption">Home — Today's focus ring &amp; quick start</figcaption>
+          </figure>
+          <figure class="glass-panel shot-frame">
+            <img src="/assets/screenshots/stats.png" alt="FocusLock Stats screen showing 7-day focus activity chart and yesterday comparison" width="260" height="579" loading="lazy">
+            <figcaption class="shot-caption">Stats — Interactive activity &amp; local history</figcaption>
+          </figure>
+          <figure class="glass-panel shot-frame">
+            <img src="/assets/screenshots/customize.png" alt="FocusLock Customize screen with live card and timer preview, accent palettes, and high contrast toggle" width="260" height="579" loading="lazy">
+            <figcaption class="shot-caption">Customize — Live preview &amp; 7 palettes</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="container">
+        <div class="section-head">
+          <h2>Privacy at a glance</h2>
+          <p class="section-sub">Verified directly in <span class="mono">AndroidManifest.xml</span> and <span class="mono">app/build.gradle.kts</span>.</p>
+        </div>
+        <div class="grid-2">
+          <div class="solid-panel card-pad">
+            <h3>What the Android app does</h3>
+            <ul class="clean-list">
+              <li>Declares zero <span class="mono">INTERNET</span> permission.</li>
+              <li>Contains no ad SDKs, no analytics SDKs, and no remote crash reporters.</li>
+              <li>Keeps Room stats, rules, and salted PIN hashes strictly on your device (<span class="mono">allowBackup="false"</span>).</li>
+            </ul>
+          </div>
+          <div class="solid-panel card-pad">
+            <h3>What this website collects</h3>
+            <ul class="clean-list">
+              <li>Public comments and private bug reports you choose to submit.</li>
+              <li>A daily-salted hash of your IP for rate limiting (deleted after 7 days).</li>
+              <li>Bot check via Cloudflare Turnstile on the two forms. Read <a href="/privacy">Privacy Policy</a>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="container">
+        <div class="section-head">
+          <h2>Download</h2>
+          <p class="section-sub">Signed release APKs are hosted on GitHub Releases. Debug APKs are never published here.</p>
+        </div>
+        <div class="glass-panel card-pad" id="download-box">
+          <div class="hero-actions">
+            <a id="download-btn" class="btn btn-primary" href="#download" aria-disabled="true">Coming soon</a>
+            <span id="download-badge" class="badge mono">Loading release.json…</span>
+          </div>
+
+          <div class="meta-grid" aria-label="Release details">
+            <div class="meta-item"><span class="meta-k">Version</span><span class="meta-v mono" id="rel-version">—</span></div>
+            <div class="meta-item"><span class="meta-k">Size</span><span class="meta-v mono" id="rel-size">—</span></div>
+            <div class="meta-item"><span class="meta-k">Release date</span><span class="meta-v mono" id="rel-date">—</span></div>
+            <div class="meta-item"><span class="meta-k">Min Android</span><span class="meta-v mono" id="rel-min">—</span></div>
+          </div>
+
+          <div class="meta-item">
+            <span class="meta-k">APK SHA-256 Checksum</span>
+            <code class="meta-v mono" id="rel-sha256">Pending signed public release</code>
+          </div>
+          <div class="meta-item mt-10">
+            <span class="meta-k">Signing Certificate SHA-256 Fingerprint</span>
+            <code class="meta-v mono" id="rel-cert">Pending signed public release</code>
+          </div>
+
+          <h3 class="mt-22">Install guide &amp; verify your download</h3>
+          <p class="muted">
+            Because FocusLock is distributed outside Google Play, Android shows an "Install unknown apps" prompt or a Play Protect notice saying the app has not been reviewed by Google. Review the permissions below and verify the SHA-256 checksum before installing.
+          </p>
+          <pre class="code-block mono">certutil -hashfile FocusLock.apk SHA256</pre>
+          <ul class="clean-list">
+            <li>Compare the command output with the APK SHA-256 checksum listed above.</li>
+            <li>On Android, open the APK, allow your browser or Files app to install unknown apps, and complete installation.</li>
+            <li>Updates require the same signing key; installing an update over an existing install keeps your local rules and stats.</li>
+            <li><strong>Permissions requested:</strong> Usage Access (detect foreground apps), Display over other apps (show block screen), Notifications (timer &amp; permission alerts), plus optional Exact Alarms, Do Not Disturb, Device Admin, and opt-in Accessibility (off by default, window package names only in memory).</li>
+            <li><strong>Battery note (vivo, Xiaomi, Oppo, Samsung):</strong> OEM power savers may stop background blocking. Allow unrestricted battery usage and lock the app in Recents where your phone's settings provide it (menu names vary by OEM).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="limitations">
+      <div class="container">
+        <div class="section-head">
+          <h2>What it cannot do</h2>
+          <p class="section-sub">Honest platform limits on stock, non-rooted Android.</p>
+        </div>
+        <div class="solid-panel card-pad">
+          <ul class="clean-list">
+            <li>Cannot prevent a determined user from opening System Settings &rarr; App info &rarr; <strong>Force stop</strong>, uninstalling via ADB, deactivating Device Admin, or booting into Android Safe Mode.</li>
+            <li>Aggressive OEM battery managers (vivo, Xiaomi, Oppo, Samsung) can still kill background services unless battery restrictions are disabled.</li>
+            <li>~400 ms foreground polling means a blocked app can briefly flash for under half a second before the block overlay covers it.</li>
+            <li>Cloned/dual apps running under a secondary Android user profile are invisible to standard Usage Access unless opt-in Strict Window Detection is turned on.</li>
+            <li>No cloud sync or online account recovery.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>FAQ</h2>
+        </div>
+        <details>
+          <summary>Why is FocusLock not on Google Play yet?</summary>
+          <p>APK builds are published directly via GitHub Releases while features and device compatibility are tested. Google Play also restricts special-use foreground services and accessibility declarations.</p>
+        </details>
+        <details>
+          <summary>Will updating delete my focus stats or block groups?</summary>
+          <p>No. Installing a newer APK signed with the same release key over the existing app preserves your Room database and preferences.</p>
+        </details>
+        <details>
+          <summary>Why does the app ask for Display over other apps?</summary>
+          <p>Android 10–16 blocks background services from launching the block screen unless SYSTEM_ALERT_WINDOW is granted.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="changelog">
+      <div class="container">
+        <div class="section-head">
+          <h2>Changelog</h2>
+        </div>
+        <div class="solid-panel card-pad">
+          <h3 class="mono" id="changelog-version">v1.0.0</h3>
+          <ul class="clean-list" id="changelog-list">
+            <li>Universal Dark Instrument color system, High Contrast / Color-Blind Safe mode, and 7 palettes.</li>
+            <li>Interactive 7-day Focus Activity graph with full-area touch scrubbing and 7-day average line.</li>
+            <li>Multi-window, split-screen, and Picture-in-Picture blocking hardening plus monotonic clock guard.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="comments">
+      <div class="container">
+        <div class="section-head">
+          <h2>Comments</h2>
+          <p class="section-sub">Plain text only, no links. New comments wait for owner approval before appearing.</p>
+        </div>
+        <div class="grid-2">
+          <form id="comment-form" class="glass-panel card-pad form-stack" novalidate>
+            <div class="field">
+              <label for="comment-nick">Nickname (optional, max 24 chars)</label>
+              <input id="comment-nick" name="nickname" type="text" maxlength="24" autocomplete="nickname">
+            </div>
+            <div class="field">
+              <label for="comment-body">Comment (max 500 chars)</label>
+              <textarea id="comment-body" name="body" maxlength="500" required></textarea>
+            </div>
+            <div class="hp-field" aria-hidden="true">
+              <label for="comment-hp">Leave empty</label>
+              <input id="comment-hp" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div id="comment-turnstile" class="turnstile-slot"></div>
+            <button class="btn btn-primary" type="submit">Submit comment</button>
+            <p id="comment-status" class="status-msg" role="status" aria-live="polite"></p>
+          </form>
+
+          <div>
+            <div id="comments-list" aria-live="polite">
+              <p class="muted">Loading comments…</p>
+            </div>
+            <button id="comments-more" class="btn btn-secondary btn-sm" type="button" hidden>Load older comments</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="report-bug">
+      <div class="container">
+        <div class="section-head">
+          <h2>Report a bug &amp; known issues</h2>
+          <p class="section-sub">Bug reports are private (never shown publicly). You can optionally attach the diagnostics JSON exported from the app's Diagnostics screen.</p>
+        </div>
+
+        <div class="grid-2">
+          <form id="bug-form" class="glass-panel card-pad form-stack" novalidate>
+            <div class="field">
+              <label for="bug-title">Title</label>
+              <input id="bug-title" name="title" type="text" maxlength="120" required>
+            </div>
+            <div class="field">
+              <label for="bug-happened">What happened</label>
+              <textarea id="bug-happened" name="whatHappened" maxlength="1500" required></textarea>
+            </div>
+            <div class="field">
+              <label for="bug-steps">Steps to reproduce</label>
+              <textarea id="bug-steps" name="steps" maxlength="1500" required></textarea>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="bug-expected">Expected result</label>
+                <input id="bug-expected" name="expected" type="text" maxlength="400" required>
+              </div>
+              <div class="field">
+                <label for="bug-actual">Actual result</label>
+                <input id="bug-actual" name="actual" type="text" maxlength="400" required>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="bug-severity">Severity</label>
+                <select id="bug-severity" name="severity">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                  <option value="critical">Critical</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bug-version">App version</label>
+                <input id="bug-version" name="appVersion" type="text" maxlength="32" value="1.0.0" required>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="bug-phone">Phone model (optional)</label>
+                <input id="bug-phone" name="phoneModel" type="text" maxlength="64">
+              </div>
+              <div class="field">
+                <label for="bug-android">Android version (optional)</label>
+                <input id="bug-android" name="androidVersion" type="text" maxlength="32">
+              </div>
+            </div>
+            <div class="field">
+              <label for="bug-diag">Optional diagnostics JSON (max 200 KB)</label>
+              <input id="bug-diag" type="file" accept="application/json,.json">
+              <p class="muted">Contains device model, Android version, and error types/times—never app names. Parsed locally below before sending.</p>
+              <pre id="bug-diag-preview" class="code-block mono" hidden></pre>
+            </div>
+            <div class="field">
+              <label for="bug-email">Contact email (optional)</label>
+              <input id="bug-email" name="contactEmail" type="email" maxlength="120" autocomplete="email">
+            </div>
+            <label class="check-row">
+              <input id="bug-consent" type="checkbox">
+              <span>I consent to storing my optional email for follow-up on this report (required only if email is entered).</span>
+            </label>
+            <div class="hp-field" aria-hidden="true">
+              <label for="bug-hp">Leave empty</label>
+              <input id="bug-hp" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div id="bug-turnstile" class="turnstile-slot"></div>
+            <button class="btn btn-primary" type="submit">Send private report</button>
+            <p id="bug-status" class="status-msg" role="status" aria-live="polite"></p>
+          </form>
+
+          <div>
+            <h3>Public known issues</h3>
+            <p class="muted">Maintained by the owner.</p>
+            <div id="known-issues-list" aria-live="polite">
+              <p class="muted">Loading known issues…</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        <strong>FocusLock</strong> — Placeholder name (check for conflicts before final release). Not affiliated with any other app.
+      </div>
+      <div class="footer-links">
+        <a href="/privacy">Privacy</a>
+        <a href="/disclaimer">Disclaimer</a>
+        <a href="#report-bug">Contact (Form only)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
