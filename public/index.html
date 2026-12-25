@@ -75,18 +75,28 @@
           </div>
         </div>
 
-        <aside class="glass-panel hero-instrument" aria-label="Live instrument preview">
-          <div class="instrument-dial-wrap">
+        <aside class="glass-panel hero-instrument" aria-label="Interactive focus dial preview">
+          <div class="instrument-presets" role="group" aria-label="Demo duration presets">
+            <button class="preset-pill" type="button" data-minutes="15">15 m</button>
+            <button class="preset-pill is-active" type="button" data-minutes="25">25 m</button>
+            <button class="preset-pill" type="button" data-minutes="45">45 m</button>
+            <button class="preset-pill" type="button" data-minutes="60">1 h</button>
+          </div>
+          <div class="instrument-dial-wrap" id="hero-dial-pad" role="slider" tabindex="0" aria-label="Adjust focus duration" aria-valuemin="5" aria-valuemax="60" aria-valuenow="25">
             <svg class="instrument-dial-svg" viewBox="0 0 220 220" fill="none" aria-hidden="true">
               <circle cx="110" cy="110" r="96" stroke="var(--ring-tick)" stroke-width="2" stroke-dasharray="2 14.75"></circle>
               <circle cx="110" cy="110" r="78" stroke="var(--ring-track)" stroke-width="5"></circle>
-              <circle class="dial-arc-anim" cx="110" cy="110" r="78" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" transform="rotate(-90 110 110)"></circle>
-              <circle class="dial-pulse-ring" cx="110" cy="110" r="78" stroke="var(--accent)" stroke-width="1.5" opacity="0.25"></circle>
+              <circle id="hero-dial-arc" class="dial-arc-interactive" cx="110" cy="110" r="78" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" transform="rotate(-90 110 110)"></circle>
+              <circle id="hero-dial-knob" cx="110" cy="32" r="6" fill="var(--accent)"></circle>
             </svg>
             <div class="instrument-center">
-              <span class="instrument-time mono" id="hero-demo-timer">24:59</span>
-              <span class="instrument-label">Deep work · 14 apps locked</span>
+              <span class="instrument-time mono" id="hero-demo-timer">25:00</span>
+              <span class="instrument-label" id="hero-demo-sub">Drag ring or tap Start</span>
             </div>
+          </div>
+          <div class="instrument-controls">
+            <button class="btn btn-primary btn-sm" type="button" id="hero-demo-toggle">Start</button>
+            <button class="btn btn-secondary btn-sm" type="button" id="hero-demo-reset">Reset</button>
           </div>
           <div class="instrument-footer">
             <span class="muted">Release</span>

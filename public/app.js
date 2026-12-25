@@ -376,24 +376,135 @@
     });
   }
 
-  function startHeroDemoTimer() {
-    const el = $("hero-demo-timer");
-    if (!el) return;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
+  function initInteractiveHeroDial() {
+    const pad = $("hero-dial-pad");
+    const arc = $("hero-dial-arc");
+    const knob = $("hero-dial-knob");
+    const timerEl = $("hero-demo-timer");
+    const subEl = $("hero-demo-sub");
+    const toggleBtn = $("hero-demo-toggle");
+    const resetBtn = $("hero-demo-reset");
+    const presetBtns = Array.from(document.querySelectorAll(".preset-pill[data-minutes]"));
+    if (!pad || !arc || !knob || !timerEl || !toggleBtn || !resetBtn) return;
+
+    const CIRC = 2 * Math.PI * 78; // 490.088
+    let totalMinutes = 25;
+    let remainingSec = 25 * 60;
+    let running = false;
+    let timerId = null;
+    let dragging = false;
+
+    function formatClock(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return m + ":" + s;
     }
-    let seconds = 24 * 60 + 59;
-    setInterval(() => {
-      seconds = seconds > 0 ? seconds - 1 : 25 * 60;
-      const m = String(Math.floor(seconds / 60)).padStart(2, "0");
-      const s = String(seconds % 60).padStart(2, "0");
-      el.textContent = m + ":" + s;
-    }, 1000);
+
+    function renderDial() {
+      const fraction = running ? Math.max(0, Math.min(1, remainingSec / (totalMinutes * 60))) : totalMinutes / 60;
+      arc.style.strokeDasharray = String(CIRC.toFixed(2));
+      arc.style.strokeDashoffset = String((CIRC * (1 - fraction)).toFixed(2));
+
+      const angleRad = (-90 + fraction * 360) * (Math.PI / 180);
+      knob.setAttribute("cx", (110 + 78 * Math.cos(angleRad)).toFixed(2));
+      knob.setAttribute("cy", (110 + 78 * Math.sin(angleRad)).toFixed(2));
+
+      timerEl.textContent = formatClock(remainingSec);
+      pad.setAttribute("aria-valuenow", String(totalMinutes));
+      toggleBtn.textContent = running ? "Pause" : remainingSec < totalMinutes * 60 ? "Resume" : "Start";
+      if (subEl) {
+        subEl.textContent = running ? "Focus active · demo" : "Drag ring or tap Start";
+      }
+      presetBtns.forEach((b) => {
+        b.classList.toggle("is-active", Number(b.getAttribute("data-minutes")) === totalMinutes);
+      });
+    }
+
+    function stopTimer() {
+      running = false;
+      if (timerId !== null) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+      renderDial();
+    }
+
+    function setDuration(mins) {
+      stopTimer();
+      totalMinutes = Math.max(5, Math.min(60, mins));
+      remainingSec = totalMinutes * 60;
+      renderDial();
+    }
+
+    function updateFromPointer(clientX, clientY) {
+      const rect = pad.getBoundingClientRect();
+      const dx = clientX - (rect.left + rect.width / 2);
+      const dy = clientY - (rect.top + rect.height / 2);
+      let deg = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+      if (deg < 0) deg += 360;
+      const rawMins = Math.round((deg / 360) * 60);
+      const snapped = Math.max(5, Math.min(60, Math.round(rawMins / 5) * 5));
+      if (snapped !== totalMinutes || running) {
+        setDuration(snapped);
+      }
+    }
+
+    pad.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      pad.setPointerCapture(e.pointerId);
+      updateFromPointer(e.clientX, e.clientY);
+    });
+    pad.addEventListener("pointermove", (e) => {
+      if (dragging) updateFromPointer(e.clientX, e.clientY);
+    });
+    pad.addEventListener("pointerup", () => {
+      dragging = false;
+    });
+    pad.addEventListener("pointercancel", () => {
+      dragging = false;
+    });
+    pad.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+        e.preventDefault();
+        setDuration(totalMinutes + 5);
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+        e.preventDefault();
+        setDuration(totalMinutes - 5);
+      }
+    });
+
+    presetBtns.forEach((b) => {
+      b.addEventListener("click", () => {
+        setDuration(Number(b.getAttribute("data-minutes")) || 25);
+      });
+    });
+
+    toggleBtn.addEventListener("click", () => {
+      if (running) {
+        stopTimer();
+      } else {
+        if (remainingSec <= 0) remainingSec = totalMinutes * 60;
+        running = true;
+        renderDial();
+        timerId = setInterval(() => {
+          remainingSec = Math.max(0, remainingSec - 1);
+          if (remainingSec === 0) {
+            stopTimer();
+            if (subEl) subEl.textContent = "Session complete";
+          } else {
+            renderDial();
+          }
+        }, 1000);
+      }
+    });
+
+    resetBtn.addEventListener("click", () => setDuration(totalMinutes));
+    renderDial();
   }
 
   document.addEventListener("DOMContentLoaded", () => {
     loadRelease();
-    startHeroDemoTimer();
+    initInteractiveHeroDial();
     loadComments(true);
     loadKnownIssues();
     setupForms();

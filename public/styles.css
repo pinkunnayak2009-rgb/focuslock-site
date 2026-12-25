@@ -349,11 +349,37 @@ summary:focus-visible {
 }
 
 .hero-instrument {
-  padding: 24px;
+  padding: 20px 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
+}
+
+.instrument-presets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.preset-pill {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+  min-height: 32px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.preset-pill.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .instrument-dial-wrap {
@@ -362,6 +388,13 @@ summary:focus-visible {
   height: 220px;
   display: grid;
   place-items: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.instrument-dial-wrap:active {
+  cursor: grabbing;
 }
 
 .instrument-dial-svg {
@@ -370,35 +403,16 @@ summary:focus-visible {
   display: block;
 }
 
-.dial-arc-anim {
-  stroke-dasharray: 490;
-  stroke-dashoffset: 175;
-  animation: dialSweep 6s ease-in-out infinite alternate;
+.dial-arc-interactive {
+  stroke-dasharray: 490.09;
+  stroke-dashoffset: 285.88;
+  transition: stroke-dashoffset 140ms ease-out;
 }
 
-.dial-pulse-ring {
-  transform-origin: 110px 110px;
-  animation: dialPulse 4s ease-in-out infinite;
-}
-
-@keyframes dialSweep {
-  from {
-    stroke-dashoffset: 245;
-  }
-  to {
-    stroke-dashoffset: 110;
-  }
-}
-
-@keyframes dialPulse {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.22;
-  }
-  50% {
-    transform: scale(1.045);
-    opacity: 0.42;
-  }
+.instrument-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
 }
 
 .instrument-center {
@@ -806,9 +820,8 @@ details p {
   html {
     scroll-behavior: auto;
   }
-  .dial-arc-anim,
-  .dial-pulse-ring {
-    animation: none;
+  .dial-arc-interactive {
+    transition: none;
   }
   .btn {
     transition: none;
