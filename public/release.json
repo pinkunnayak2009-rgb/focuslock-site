@@ -1,21 +1,21 @@
-{
-  "available": false,
-  "comingSoon": true,
-  "appName": "FocusLock",
-  "version": "1.0.0",
-  "versionCode": 9,
-  "minAndroid": "Android 8.0 (API 26)",
-  "sizeBytes": 0,
-  "sizeLabel": "Pending release keystore",
-  "date": "2026-12-25",
-  "sha256": "",
-  "certFingerprint": "",
-  "changelog": [
-    "Universal Dark Instrument color system, High Contrast / Color-Blind Safe mode, and 7 curated palettes.",
-    "Interactive 7-day Focus Activity spline/bar chart with full-area touch scrubbing and 7-day average line.",
-    "Multi-window, split-screen, and Picture-in-Picture blocking hardening plus monotonic clock guard.",
-    "14 offline synthesized ambient sounds with multi-layer Sound Mixer and sleep timer."
-  ],
-  "url": "",
-  "githubRepo": "pinkunnayak2009-rgb/focuslock-site"
+﻿{
+    "available":  true,
+    "comingSoon":  false,
+    "appName":  "FocusLock",
+    "version":  "1.0.0",
+    "versionCode":  9,
+    "minAndroid":  "API 26+",
+    "sizeBytes":  17898959,
+    "sizeLabel":  "17.07 MB",
+    "date":  "2026-12-25",
+    "sha256":  "2a6ee9654001ea72ca07307da6bace06f254fbd1fa540d88b786b535548ca1e3",
+    "certFingerprint":  "deac59fde24167c43014867e32c925028c6844f3739efd18bf537c6f58307e93",
+    "changelog":  [
+                      "Universal Dark Instrument color system, High Contrast / Color-Blind Safe mode, and 7 palettes.",
+                      "Interactive 7-day Focus Activity graph with full-area touch scrubbing and 7-day average line.",
+                      "Multi-window, split-screen, and Picture-in-Picture blocking hardening plus monotonic clock guard.",
+                      "14 offline synthesized ambient sounds with multi-layer Sound Mixer and sleep timer."
+                  ],
+    "url":  "https://github.com/pinkunnayak2009-rgb/focuslock-site/releases/latest/download/FocusLock.apk",
+    "githubRepo":  "pinkunnayak2009-rgb/focuslock-site"
 }
