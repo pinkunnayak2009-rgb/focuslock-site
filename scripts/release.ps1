@@ -32,7 +32,7 @@ if ($LASTEXITCODE -ne 0) {
 if ($certOut -match "CN=Android Debug") {
     throw "Refusing to publish: APK is signed with Android Debug keystore. Sign with a private release keystore first."
 }
-$certLine = ($certOut | Select-String "Signer #1 certificate SHA-256 digest:" | Select-Object -First 1).ToString()
+$certLine = ($certOut | Select-String "certificate SHA-256 digest:" | Select-Object -First 1).ToString()
 $certFingerprint = ($certLine -split ":")[-1].Trim()
 
 $badging = & $aapt2 dump badging $ApkPath
