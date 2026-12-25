@@ -57,15 +57,6 @@
 
   <main id="main">
     <section class="hero">
-      <div class="hero-backdrop" aria-hidden="true">
-        <svg class="hero-ring-svg" viewBox="0 0 260 260" fill="none">
-          <circle cx="130" cy="130" r="108" stroke="var(--ring-tick)" stroke-width="2" stroke-dasharray="2 16.85"></circle>
-          <circle cx="130" cy="130" r="90" stroke="var(--ring-track)" stroke-width="5"></circle>
-          <path class="hero-arc" d="M 130 40 A 90 90 0 0 1 219 144" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"></path>
-          <circle cx="219" cy="144" r="5.5" fill="var(--accent)"></circle>
-        </svg>
-      </div>
-
       <div class="container hero-grid">
         <div>
           <span class="eyebrow mono">Android 8.0+ · Offline by design</span>
@@ -77,16 +68,30 @@
             <a class="btn btn-primary" href="#download">Download for Android</a>
             <a class="btn btn-secondary" href="#how-it-works">How it works</a>
           </div>
+          <div class="hero-pills" aria-label="Highlights">
+            <span class="pill-chip mono">No internet permission</span>
+            <span class="pill-chip mono">No account</span>
+            <span class="pill-chip mono">en / hi / or</span>
+          </div>
         </div>
 
-        <aside class="glass-panel hero-card" aria-label="At a glance">
-          <ul class="stat-list">
-            <li><span class="stat-label">Network permission</span><span class="mono">None</span></li>
-            <li><span class="stat-label">Account or cloud sync</span><span class="mono">None</span></li>
-            <li><span class="stat-label">Minimum Android</span><span class="mono">8.0 (API 26)</span></li>
-            <li><span class="stat-label">Languages</span><span class="mono">en / hi / or</span></li>
-            <li><span class="stat-label">Release status</span><span class="mono" id="hero-release-status">Checking…</span></li>
-          </ul>
+        <aside class="glass-panel hero-instrument" aria-label="Live instrument preview">
+          <div class="instrument-dial-wrap">
+            <svg class="instrument-dial-svg" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+              <circle cx="110" cy="110" r="96" stroke="var(--ring-tick)" stroke-width="2" stroke-dasharray="2 14.75"></circle>
+              <circle cx="110" cy="110" r="78" stroke="var(--ring-track)" stroke-width="5"></circle>
+              <circle class="dial-arc-anim" cx="110" cy="110" r="78" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" transform="rotate(-90 110 110)"></circle>
+              <circle class="dial-pulse-ring" cx="110" cy="110" r="78" stroke="var(--accent)" stroke-width="1.5" opacity="0.25"></circle>
+            </svg>
+            <div class="instrument-center">
+              <span class="instrument-time mono" id="hero-demo-timer">24:59</span>
+              <span class="instrument-label">Deep work · 14 apps locked</span>
+            </div>
+          </div>
+          <div class="instrument-footer">
+            <span class="muted">Release</span>
+            <span class="badge mono" id="hero-release-status">Checking…</span>
+          </div>
         </aside>
       </div>
     </section>
@@ -221,24 +226,23 @@
             <div class="meta-item"><span class="meta-k">Min Android</span><span class="meta-v mono" id="rel-min">—</span></div>
           </div>
 
-          <div class="meta-item">
-            <span class="meta-k">APK SHA-256 Checksum</span>
-            <code class="meta-v mono" id="rel-sha256">Pending signed public release</code>
-          </div>
-          <div class="meta-item mt-10">
-            <span class="meta-k">Signing Certificate SHA-256 Fingerprint</span>
-            <code class="meta-v mono" id="rel-cert">Pending signed public release</code>
+          <div class="whats-new-box mt-12">
+            <h3>What's new &amp; features added</h3>
+            <ul class="clean-list mt-10" id="download-whats-new">
+              <li>Universal Dark Instrument color system, High Contrast / Color-Blind Safe mode, and 7 palettes.</li>
+              <li>Interactive 7-day Focus Activity graph with full-area touch scrubbing and 7-day average line.</li>
+              <li>Multi-window, split-screen, and Picture-in-Picture blocking hardening plus monotonic clock guard.</li>
+              <li>14 offline synthesized ambient sounds with multi-layer Sound Mixer and sleep timer.</li>
+            </ul>
           </div>
 
-          <h3 class="mt-22">Install guide &amp; verify your download</h3>
+          <h3 class="mt-22">Install guide</h3>
           <p class="muted">
-            Because FocusLock is distributed outside Google Play, Android shows an "Install unknown apps" prompt or a Play Protect notice saying the app has not been reviewed by Google. Review the permissions below and verify the SHA-256 checksum before installing.
+            Because FocusLock is distributed outside Google Play, Android shows an "Install unknown apps" prompt or a Play Protect notice saying the app has not been reviewed by Google.
           </p>
-          <pre class="code-block mono">certutil -hashfile FocusLock.apk SHA256</pre>
           <ul class="clean-list">
-            <li>Compare the command output with the APK SHA-256 checksum listed above.</li>
-            <li>On Android, open the APK, allow your browser or Files app to install unknown apps, and complete installation.</li>
-            <li>Updates require the same signing key; installing an update over an existing install keeps your local rules and stats.</li>
+            <li>Open the downloaded APK, allow your browser or Files app to install unknown apps, and complete installation.</li>
+            <li>Installing a newer update over an existing install keeps your local rules and stats.</li>
             <li><strong>Permissions requested:</strong> Usage Access (detect foreground apps), Display over other apps (show block screen), Notifications (timer &amp; permission alerts), plus optional Exact Alarms, Do Not Disturb, Device Admin, and opt-in Accessibility (off by default, window package names only in memory).</li>
             <li><strong>Battery note (vivo, Xiaomi, Oppo, Samsung):</strong> OEM power savers may stop background blocking. Allow unrestricted battery usage and lock the app in Recents where your phone's settings provide it (menu names vary by OEM).</li>
           </ul>

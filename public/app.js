@@ -40,16 +40,21 @@
       $("rel-size").textContent = rel.sizeLabel || (rel.sizeBytes ? (rel.sizeBytes / 1048576).toFixed(2) + " MB" : "—");
       $("rel-date").textContent = rel.date || "—";
       $("rel-min").textContent = rel.minAndroid || "Android 8.0 (API 26)";
-      $("rel-sha256").textContent = rel.sha256 || "Pending signed public release";
-      $("rel-cert").textContent = rel.certFingerprint || "Pending signed public release";
 
       if (Array.isArray(rel.changelog) && rel.changelog.length > 0) {
         const list = $("changelog-list");
+        const dlList = $("download-whats-new");
         list.textContent = "";
+        if (dlList) dlList.textContent = "";
         rel.changelog.forEach((line) => {
           const li = document.createElement("li");
           li.textContent = String(line);
           list.appendChild(li);
+          if (dlList) {
+            const dlLi = document.createElement("li");
+            dlLi.textContent = String(line);
+            dlList.appendChild(dlLi);
+          }
         });
         $("changelog-version").textContent = "v" + (rel.version || "1.0.0");
       }
@@ -371,8 +376,24 @@
     });
   }
 
+  function startHeroDemoTimer() {
+    const el = $("hero-demo-timer");
+    if (!el) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    let seconds = 24 * 60 + 59;
+    setInterval(() => {
+      seconds = seconds > 0 ? seconds - 1 : 25 * 60;
+      const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+      const s = String(seconds % 60).padStart(2, "0");
+      el.textContent = m + ":" + s;
+    }, 1000);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     loadRelease();
+    startHeroDemoTimer();
     loadComments(true);
     loadKnownIssues();
     setupForms();
